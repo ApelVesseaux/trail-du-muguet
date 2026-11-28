@@ -593,7 +593,7 @@ const INSCRIPTIONS = {
     parentale: "Autorisation parentale",
     parentaleCadet: "Autorisation parentale Cadet",
 
-    gratuitMoins11Ans: "gratuit pour les moins de 11 ans",
+    gratuitMoinsDe11Ans: "gratuit pour les moins de 11 ans",
 
     inscriptionSurPlace: "Inscription uniquement sur place.",
   },
@@ -978,8 +978,9 @@ const CONTACT = {
   adresse: ORGANISATION,
 
   reseaux: {
-    facebook: "https://www.facebook.com/traildumuguet",
-    instagram: "https://www.instagram.com/traildumuguet",
+    facebook:
+      "https://www.facebook.com/people/Trail-du-muguet/100063634800742/",
+    instagram: "https://www.instagram.com/trail_du_muguet_vesseaux",
   },
 
   bouton: "Envoyer un e-mail",
