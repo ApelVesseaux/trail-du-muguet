@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Parcours | Trail du Muguet 2027</title>
+
+    <meta
+      name="description"
+      content="Trail du Muguet à Vesseaux en Ardèche. Courses nature, randonnées, bénévoles et convivialité au cœur de l'Ardèche."
+    />
+
+    <meta
+      name="keywords"
+      content="Trail du Muguet, Vesseaux, Ardèche, Trail nature, Course à pied, Trail Ardèche"
+    />
+
+    <meta property="og:title" content="Trail du Muguet 2027" />
+    <meta property="og:description" content="L'aventure nature de l'Ardèche." />
+    <meta property="og:image" content="assets/img/hero.webp" />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <script id="event-jsonld" type="application/ld+json"></script>
+  </head>
+
+  <body data-page="parcours">
+    <header class="header-wrapper">
+      <div class="container d-flex justify-content-end">
+        <div class="dropdown">
+          <button
+            class="menu-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            aria-label="Menu"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end menu-dropdown">
+            <li><a class="dropdown-item" href="index.html">Accueil</a></li>
+            <li><a class="dropdown-item" href="courses.html">Courses</a></li>
+            <li><a class="dropdown-item" href="parcours.html">Parcours</a></li>
+            <li>
+              <a class="dropdown-item" href="programme.html">Programme</a>
+            </li>
+
+            <li><hr class="dropdown-divider" /></li>
+
+            <li class="dropdown-header">Informations</li>
+            <li>
+              <a class="dropdown-item" href="reglement.html">Règlement</a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="plan-acces.html">Plan d'accès</a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="benevoles.html">Bénévoles</a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="partenaires.html">Partenaires</a>
+            </li>
+
+            <li><hr class="dropdown-divider" /></li>
+
+            <li class="dropdown-header">Participants</li>
+            <li>
+              <a class="dropdown-item" href="inscriptions.html">Inscriptions</a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="inscrits.html"
+                >Liste des inscrits</a
+              >
+            </li>
+            <li>
+              <a class="dropdown-item" href="resultats.html">Résultats</a>
+            </li>
+
+            <li><hr class="dropdown-divider" /></li>
+
+            <li class="dropdown-header">Galerie</li>
+            <li><a class="dropdown-item" href="photos.html">Photos</a></li>
+            <li>
+              <a class="dropdown-item" href="newsletters.html">Newsletters</a>
+            </li>
+
+            <li><hr class="dropdown-divider" /></li>
+
+            <li><a class="dropdown-item" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENU -->
+    <!-- HERO -->
+
+    <section class="page-hero">
+      <div class="page-overlay"></div>
+
+      <div class="container">
+        <div class="page-content">
+          <span class="section-label"> PARCOURS </span>
+
+          <h1>Explorez les sentiers du Trail du Muguet</h1>
+
+          <p>
+            Découvrez les profils altimétriques, les difficultés, les
+            ravitaillements et les panoramas de chaque parcours.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVIGATION RAPIDE -->
+
+    <!-- SÉLECTEUR DES PARCOURS -->
+    <section class="parcours-selector-section">
+      <div class="container">
+        <div class="parcours-selector-header">
+          <span class="section-label">CHOISISSEZ VOTRE PARCOURS</span>
+          <h2>Quel défi vous attend ?</h2>
+          <p>
+            Sélectionnez une course ou une randonnée pour consulter son tracé,
+            son profil altimétrique et ses informations pratiques.
+          </p>
+        </div>
+
+        <!-- Catégories générées par parcours.js -->
+        <div
+          id="parcours-categories"
+          class="parcours-categories"
+          aria-label="Catégories de parcours"
+        ></div>
+
+        <!-- Parcours de la catégorie sélectionnée -->
+        <div
+          id="parcours-nav"
+          class="parcours-selector"
+          aria-label="Sélection du parcours"
+        ></div>
+      </div>
+    </section>
+
+    <!-- PARCOURS SÉLECTIONNÉ -->
+    <section class="parcours-section">
+      <div class="container">
+        <div
+          id="parcours-container"
+          class="parcours-view"
+          aria-live="polite"
+        ></div>
+      </div>
+    </section>
+
+    <!-- CONTENU -->
+
+    <button id="backToTop" aria-label="Retour en haut">
+      <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- FOOTER -->
+
+    <footer class="footer footer-parcours">
+      <div class="footer-copy" id="footer-copy"></div>
+    </footer>
+
+    <!-- Données -->
+
+    <script src="assets/js/trail-data.js"></script>
+
+    <!-- Génération du contenu de la page -->
+
+    <script src="assets/js/parcours.js"></script>
+
+    <!-- Fonctions globales -->
+
+    <script src="assets/js/main.js"></script>
+
+    <!-- Bootstrap -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

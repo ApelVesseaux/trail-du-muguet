@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Trail du Muguet 2027 | Vesseaux Ardèche</title>
+
+    <meta
+      name="description"
+      content="Trail du Muguet à Vesseaux en Ardèche. Courses nature, randonnées, bénévoles et convivialité au cœur de l'Ardèche."
+    />
+
+    <meta
+      name="keywords"
+      content="Trail du Muguet, Vesseaux, Ardèche, Trail nature, Course à pied, Trail Ardèche"
+    />
+
+    <meta property="og:title" content="Trail du Muguet 2027" />
+    <meta property="og:description" content="L'aventure nature de l'Ardèche." />
+    <meta property="og:image" content="assets/img/accueil/hero-home.webp" />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <script id="event-jsonld" type="application/ld+json"></script>
+  </head>
+
+  <body data-page="accueil">
+    <header class="header-wrapper">
+      <div class="dropdown">
+        <button
+          class="menu-toggle"
+          type="button"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+          aria-label="Menu"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end menu-dropdown">
+          <li><a class="dropdown-item" href="index.html">Accueil</a></li>
+          <li><a class="dropdown-item" href="courses.html">Courses</a></li>
+          <li><a class="dropdown-item" href="parcours.html">Parcours</a></li>
+          <li>
+            <a class="dropdown-item" href="programme.html">Programme</a>
+          </li>
+
+          <li><hr class="dropdown-divider" /></li>
+
+          <li class="dropdown-header">Informations</li>
+          <li>
+            <a class="dropdown-item" href="reglement.html">Règlement</a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="plan-acces.html">Plan d'accès</a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="benevoles.html">Bénévoles</a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="partenaires.html">Partenaires</a>
+          </li>
+
+          <li><hr class="dropdown-divider" /></li>
+
+          <li class="dropdown-header">Participants</li>
+          <li>
+            <a class="dropdown-item" href="inscriptions.html">Inscriptions</a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="inscrits.html">Liste des inscrits</a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="resultats.html">Résultats</a>
+          </li>
+
+          <li><hr class="dropdown-divider" /></li>
+
+          <li class="dropdown-header">Galerie</li>
+          <li><a class="dropdown-item" href="photos.html">Photos</a></li>
+          <li>
+            <a class="dropdown-item" href="newsletters.html">Newsletters</a>
+          </li>
+
+          <li><hr class="dropdown-divider" /></li>
+
+          <li><a class="dropdown-item" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-video">
+        <video
+          id="video1"
+          class="video-layer active"
+          muted
+          playsinline
+          preload="auto"
+        >
+          <source src="assets/img/accueil/Videohd1.webm" type="video/webm" />
+        </video>
+
+        <video id="video2" class="video-layer" muted playsinline preload="auto">
+          <source src="assets/img/accueil/Videohd2.webm" type="video/webm" />
+        </video>
+      </div>
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-content">
+            <div class="hero-badge" id="hero-badge"></div>
+
+            <div class="hero-date" id="hero-lieu"></div>
+
+            <h1 id="hero-title"></h1>
+
+            <p id="hero-slogan"></p>
+
+            <div class="hero-countdown">
+              <div class="countdown-title">Départ dans :</div>
+
+              <div class="countdown-items">
+                <div class="count-item">
+                  <span id="days">000</span>
+                  <small>Jours</small>
+                </div>
+
+                <div class="count-item">
+                  <span id="hours">00</span>
+                  <small>Heures</small>
+                </div>
+
+                <div class="count-item">
+                  <span id="minutes">00</span>
+                  <small>Minutes</small>
+                </div>
+
+                <div class="count-item">
+                  <span id="seconds">00</span>
+                  <small>Secondes</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a
+                href="inscriptions.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-trail btn-lg"
+              >
+                Je m'inscris
+              </a>
+
+              <a href="courses.html" class="btn btn-outline-light btn-lg">
+                Découvrir les parcours
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <img
+              src="assets/img/accueil/une-aventure.webp"
+              class="img-fluid rounded-4 glass-image"
+              alt="Trail"
+            />
+          </div>
+
+          <div class="col-lg-6">
+            <span class="section-label"> LE TRAIL DU MUGUET </span>
+
+            <h2>Une aventure sportive au cœur de l'Ardèche</h2>
+
+            <p>
+              Depuis plusieurs années, le Trail du Muguet rassemble des
+              passionnés de course nature dans un cadre exceptionnel. Entre
+              forêts, crêtes et panoramas remarquables, chaque parcours offre
+              une expérience unique.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AFFICHE ET FLYER -->
+    <section class="event-visuals-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-label">
+            ÉDITION <span id="event-visuals-edition"></span>
+          </span>
+          <h2>Affiche et flyer</h2>
+        </div>
+
+        <div class="event-visuals-grid">
+          <figure class="event-visual-card">
+            <h3>Affiche</h3>
+
+            <img
+              src="assets/img/accueil/affiche.webp"
+              alt="Affiche du Trail du Muguet"
+              data-event-visual="Affiche"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="event-visual-card">
+            <h3>Flyer</h3>
+
+            <img
+              src="assets/img/accueil/flyer.webp"
+              alt="Flyer du Trail du Muguet"
+              data-event-visual="Flyer"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIE -->
+    <section class="gallery-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-label"> GALERIE </span>
+
+          <h2>Vivez l'ambiance du Trail</h2>
+        </div>
+
+        <div class="gallery-grid">
+          <img src="assets/img/accueil/gallery1.webp" alt="" />
+          <img src="assets/img/accueil/gallery2.webp" alt="" />
+          <img src="assets/img/accueil/gallery3.webp" alt="" />
+          <img src="assets/img/accueil/gallery4.webp" alt="" />
+          <img src="assets/img/accueil/gallery5.webp" alt="" />
+          <img src="assets/img/accueil/gallery6.webp" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- BÉNÉVOLES -->
+
+    <section class="volunteers-section">
+      <div class="volunteers-overlay"></div>
+
+      <div class="container">
+        <div id="benevoles-container"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="faq-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-label"> FAQ </span>
+
+          <h2>Questions fréquentes</h2>
+        </div>
+
+        <div class="accordion mt-5" id="faqAccordion"></div>
+      </div>
+    </section>
+
+    <!-- PARTENAIRES -->
+
+    <section class="partners-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-label"> PARTENAIRES </span>
+
+          <h2>Ils nous soutiennent</h2>
+        </div>
+
+        <div id="partners-container"></div>
+      </div>
+    </section>
+
+    <!-- RÉSEAUX SOCIAUX -->
+
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-card">
+          <h2>Suivez le Trail du Muguet</h2>
+
+          <p>
+            Retrouvez les dernières actualités, les ouvertures d'inscriptions,
+            les photos, les vidéos et les coulisses de l'événement sur nos
+            réseaux sociaux.
+          </p>
+
+          <div id="social-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAN D'ACCÈS -->
+
+    <section class="map-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-label" id="acces-label"> </span>
+
+          <h2 id="acces-title"></h2>
+
+          <p class="lead" id="acces-description"></p>
+        </div>
+
+        <div id="acces-container"></div>
+
+        <div id="parking-container"></div>
+        <div id="trail-map"></div>
+      </div>
+    </section>
+
+    <button id="backToTop" aria-label="Retour en haut">
+      <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-copy" id="footer-copy"></div>
+    </footer>
+
+    <!-- Données -->
+    <script src="assets/js/trail-data.js"></script>
+
+    <!-- Génération du contenu video -->
+
+    <script src="assets/js/video.js"></script>
+
+    <!-- Générateurs de contenu -->
+    <script src="assets/js/partners.js"></script>
+    <script src="assets/js/acces.js"></script>
+    <script src="assets/js/faq.js"></script>
+    <script src="assets/js/benevoles.js"></script>
+    <script src="assets/js/social.js"></script>
+
+    <!-- Fonctions globales -->
+    <script src="assets/js/main.js"></script>
+
+    <!-- Bibliothèques externes -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Carte -->
+    <script src="assets/js/map.js"></script>
+  </body>
+</html>

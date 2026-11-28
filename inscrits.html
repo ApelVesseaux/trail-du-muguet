@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Parcours | Trail du Muguet 2027</title>
+
+    <meta
+      name="description"
+      content="Trail du Muguet à Vesseaux en Ardèche. Courses nature, randonnées, bénévoles et convivialité au cœur de l'Ardèche."
+    />
+
+    <meta
+      name="keywords"
+      content="Trail du Muguet, Vesseaux, Ardèche, Trail nature, Course à pied, Trail Ardèche"
+    />
+
+    <meta property="og:title" content="Trail du Muguet 2027" />
+    <meta property="og:description" content="L'aventure nature de l'Ardèche." />
+    <meta property="og:image" content="assets/img/hero.webp" />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <script id="event-jsonld" type="application/ld+json"></script>
+  </head>
+
+  <body data-page="inscrits">
+    <header class="header-wrapper">
+      <div class="container d-flex justify-content-end">
+        <div class="dropdown">
+          <button
+            class="menu-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            aria-label="Menu"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end menu-dropdown">
+            <li><a class="dropdown-item" href="index.html">Accueil</a></li>
+            <li><a class="dropdown-item" href="courses.html">Courses</a></li>
+            <li><a class="dropdown-item" href="parcours.html">Parcours</a></li>
+            <li>
+              <a class="dropdown-item" href="programme.html">Programme</a>
+            </li>
+
+            <li><hr class="dropdown-divider" /></li>
+
+            <li class="dropdown-header">Informations</li>
+            <li>
+              <a class="dropdown-item" href="reglement.html">Règlement</a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="plan-acces.html">Plan d'accès</a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="benevoles.html">Bénévoles</a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="partenaires.html">Partenaires</a>
+            </li>
+
+            <li><hr class="dropdown-divider" /></li>
+
+            <li class="dropdown-header">Participants</li>
+            <li>
+              <a class="dropdown-item" href="inscriptions.html">Inscriptions</a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="inscrits.html"
+                >Liste des inscrits</a
+              >
+            </li>
+            <li>
+              <a class="dropdown-item" href="resultats.html">Résultats</a>
+            </li>
+
+            <li><hr class="dropdown-divider" /></li>
+
+            <li class="dropdown-header">Galerie</li>
+            <li><a class="dropdown-item" href="photos.html">Photos</a></li>
+            <li>
+              <a class="dropdown-item" href="newsletters.html">Newsletters</a>
+            </li>
+
+            <li><hr class="dropdown-divider" /></li>
+
+            <li><a class="dropdown-item" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-hero">
+      <div class="page-overlay"></div>
+
+      <div class="container">
+        <div class="page-content">
+          <span class="section-label"> PARTICIPANTS </span>
+
+          <h1>Liste des inscrits</h1>
+
+          <p>
+            Consultez les inscriptions enregistrées pour l'édition en cours.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div id="inscrits-container"></div>
+      </div>
+    </section>
+
+    <button id="backToTop" aria-label="Retour en haut">
+      <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-copy" id="footer-copy"></div>
+    </footer>
+
+    <!-- Données -->
+    <script src="assets/js/trail-data.js"></script>
+
+    <!-- GÉNÉRATEURS DE CONTENU -->
+
+    <script src="assets/js/inscrits.js"></script>
+
+    <!-- Fonctions globales -->
+    <script src="assets/js/main.js"></script>
+
+    <!-- Bibliothèques externes -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Carte -->
+    <script src="assets/js/map.js"></script>
+  </body>
+</html>

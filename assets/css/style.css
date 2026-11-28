@@ -1,0 +1,3175 @@
+/* ==================================================
+   TRAIL DU MUGUET
+   Feuille de style principale
+================================================== */
+
+/* ==================================================
+   1. VARIABLES
+================================================== */
+
+:root {
+  --citron: #b7ff3c;
+  --gris-clair: #f2f3f6;
+  --gris: #b9bcc5;
+  --gris-fonce: #2b2d33;
+  --noir: #0f1012;
+
+  --fond-carte: rgba(255, 255, 255, 0.08);
+  --focus: rgba(183, 255, 60, 0.08);
+  --bordure-avant: rgba(255, 255, 255, 0.08);
+  --bordure-apres: rgba(183, 255, 60, 0.35);
+
+  --box-shadow-1: rgba(183, 255, 60, 0.5);
+  --box-shadow-2: rgba(183, 255, 60, 0.25);
+  --box-shadow-menu: rgba(0, 0, 0, 0.35);
+
+  --background-menu: rgba(43, 45, 51, 0.96);
+  --background-parcours-selector: rgba(255, 255, 255, 0.03);
+  --parcours-selector-button-hover: rgba(255, 255, 255, 0.06);
+
+  --text-shadow-1: rgba(0, 0, 0, 0.4);
+  --text-shadow-2: rgba(0, 0, 0, 0.3);
+
+  --drop-shadow-1: rgba(183, 255, 60, 1);
+  --drop-shadow-2: rgba(183, 255, 60, 0.6);
+  --drop-shadow-3: rgba(183, 255, 60, 0.3);
+  --drop-shadow-4: rgba(183, 255, 60, 0.8);
+  --drop-shadow-5: rgba(183, 255, 60, 0.4);
+
+  --body-gradient: rgba(114, 228, 232, 0.1);
+
+  --radius: 24px;
+  --transition: 0.3s ease;
+
+  --page-spacing: 100px;
+
+  --separator: linear-gradient(90deg, transparent, var(--citron), transparent);
+
+  --container-max-width: 1320px;
+}
+
+/* ==================================================
+   2. BASE
+================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: clip;
+  color: var(--gris);
+  font-family: "Inter", sans-serif;
+
+  background:
+    radial-gradient(circle at 20% 25%, var(--body-gradient), transparent 30%),
+    radial-gradient(circle at 80% 45%, var(--body-gradient), transparent 30%),
+    radial-gradient(circle at 20% 65%, var(--body-gradient), transparent 30%),
+    radial-gradient(circle at 80% 85%, var(--body-gradient), transparent 30%),
+    linear-gradient(180deg, #2b2d33 0%, #303238 50%, #16181c 100%);
+
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    repeating-linear-gradient(
+      115deg,
+      transparent 0,
+      transparent 42px,
+      rgba(185, 188, 197, 0.025) 43px,
+      rgba(185, 188, 197, 0.025) 44px,
+      transparent 45px,
+      transparent 74px
+    ),
+    repeating-linear-gradient(
+      65deg,
+      transparent 0,
+      transparent 68px,
+      rgba(242, 243, 246, 0.015) 69px,
+      rgba(242, 243, 246, 0.015) 70px,
+      transparent 71px,
+      transparent 110px
+    ),
+    linear-gradient(
+      135deg,
+      transparent 42%,
+      rgba(185, 188, 197, 0.018) 43%,
+      rgba(185, 188, 197, 0.018) 45%,
+      transparent 46%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 42%,
+      rgba(185, 188, 197, 0.018) 43%,
+      rgba(185, 188, 197, 0.018) 45%,
+      transparent 46%
+    );
+
+  background-size:
+    240px 240px,
+    320px 320px,
+    180px 180px,
+    180px 180px;
+
+  background-position:
+    0 0,
+    30px 0,
+    0 0,
+    0 0;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(50% - var(--container-max-width) / 2),
+    transparent calc(50% - var(--container-max-width) / 2 + 60px),
+    transparent calc(50% + var(--container-max-width) / 2 - 60px),
+    #000 calc(50% + var(--container-max-width) / 2),
+    #000 100%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(50% - var(--container-max-width) / 2),
+    transparent calc(50% - var(--container-max-width) / 2 + 60px),
+    transparent calc(50% + var(--container-max-width) / 2 - 60px),
+    #000 calc(50% + var(--container-max-width) / 2),
+    #000 100%
+  );
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+}
+
+section {
+  padding-bottom: var(--page-spacing);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--gris-clair);
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* ==================================================
+   3. TITRES DE SECTION
+================================================== */
+
+.section-label {
+  color: var(--citron);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-header {
+  margin-bottom: 3rem;
+}
+
+.section-header h2 {
+  margin-top: 10px;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+/* ==================================================
+   4. IMAGES
+================================================== */
+
+.glass-image {
+  border: 1px solid var(--bordure-avant);
+  border-radius: var(--radius);
+}
+
+/* ==================================================
+   5. COMPOSANTS COMMUNS
+================================================== */
+
+.course-card,
+.news-card,
+.newsletter-card,
+.testimonial-card,
+.map-info-card,
+.programme-card,
+.parking-card {
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure-avant);
+  border-radius: var(--radius);
+  transition:
+    transform var(--transition),
+    border-color var(--transition);
+}
+
+.course-card:hover,
+.news-card:hover,
+.newsletter-card:hover,
+.testimonial-card:hover,
+.map-info-card:hover,
+.programme-card:hover,
+.parking-card:hover {
+  border-color: var(--bordure-apres);
+  transform: scale(1.01);
+}
+
+/* ==================================================
+   6. CARTE EN DEUX COLONNES
+================================================== */
+
+.split-card {
+  display: flex;
+  flex-direction: row;
+  padding: 0;
+}
+
+.split-card img {
+  width: 50%;
+  height: auto;
+  object-fit: cover;
+}
+
+.split-card .course-body {
+  flex: 1;
+  padding: 25px;
+}
+
+/* ==================================================
+   7. BOUTONS
+================================================== */
+
+.btn-trail {
+  padding: 14px 28px;
+  color: var(--gris-fonce);
+  background: var(--citron);
+  border: none;
+  border-radius: 50px;
+  font-weight: 700;
+  transition:
+    color var(--transition),
+    background-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.btn-trail:hover,
+.btn-trail:focus-visible,
+.hero .btn:hover,
+.hero .btn:focus-visible {
+  color: var(--gris-fonce);
+  background: var(--gris-clair);
+  transform: scale(1.01);
+  box-shadow:
+    0 0 12px var(--box-shadow-1),
+    0 0 24px var(--box-shadow-2);
+}
+
+/* ==================================================
+   8. BADGES
+================================================== */
+
+.badge-hard {
+  background: #b71c1c;
+}
+
+.badge-medium {
+  background: #f57c00;
+}
+
+.badge-easy {
+  background: #388e3c;
+}
+
+.badge-family {
+  background: #1976d2;
+}
+
+/* ==================================================
+   9. HEADER
+================================================== */
+
+.header-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+/* ==================================================
+   10. MENU
+================================================== */
+
+.menu-toggle {
+  position: fixed;
+  top: 25px;
+  right: 40px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  color: var(--gris-fonce);
+  background: var(--citron);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    opacity var(--transition),
+    visibility var(--transition),
+    color var(--transition),
+    background-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.menu-toggle.hidden-by-scroll {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-toggle:hover {
+  color: var(--gris-fonce);
+  background: var(--gris-clair);
+  transform: scale(1.01);
+  box-shadow:
+    0 0 12px var(--box-shadow-1),
+    0 0 24px var(--box-shadow-2);
+}
+
+.menu-toggle:focus,
+.menu-toggle:active,
+.menu-toggle.show {
+  color: var(--gris-fonce);
+  background: var(--citron);
+  border: none;
+  box-shadow: none;
+}
+
+.menu-toggle i {
+  font-size: 1.6rem;
+}
+
+.menu-dropdown {
+  position: fixed !important;
+  top: 90px !important;
+  right: 40px !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: 280px;
+  min-width: 280px;
+  max-height: calc(100vh - 115px);
+  margin: 0;
+  padding: 14px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--background-menu);
+  border: 1px solid var(--bordure-avant);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 40px var(--box-shadow-menu);
+  backdrop-filter: blur(16px);
+  transform: none !important;
+}
+
+.menu-dropdown .dropdown-item {
+  padding: 10px 14px;
+  color: var(--gris-clair);
+  border-radius: 12px;
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+}
+
+.menu-dropdown .dropdown-item:hover,
+.menu-dropdown .dropdown-item:focus {
+  color: var(--citron);
+  background: var(--focus);
+}
+
+.menu-dropdown .dropdown-header {
+  padding: 12px 14px 8px;
+  color: var(--citron);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.menu-dropdown .dropdown-divider {
+  margin: 10px 0;
+  border-color: var(--bordure-avant);
+  opacity: 1;
+}
+
+/* ==================================================
+   11. HÉROS DE LA PAGE D'ACCUEIL
+================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.hero::after,
+.page-hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  height: 2px;
+  background: var(--separator);
+  opacity: 0.6;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  border-radius: 0 0 32px 32px;
+}
+
+/* ==================================================
+   12. VIDÉOS DU HÉROS
+================================================== */
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-video video,
+.video-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-layer {
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+
+.video-layer.active {
+  opacity: 1;
+}
+
+.hero-overlay {
+  display: none;
+}
+
+/* ==================================================
+   13. CONTENU DU HÉROS
+================================================== */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 650px;
+  margin-right: 0;
+  margin-left: auto;
+  padding: 0;
+  color: var(--gris-clair);
+  text-align: right;
+  text-shadow:
+    0 2px 10px var(--text-shadow-1),
+    0 4px 30px var(--text-shadow-2);
+}
+
+.hero-badge {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 10px 18px;
+  color: var(--gris-fonce);
+  background: var(--citron);
+  border-radius: 50px;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.hero-date {
+  margin-bottom: 20px;
+  color: var(--gris-clair);
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  margin-bottom: 25px;
+  color: var(--gris-clair);
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  line-height: 1;
+}
+
+.hero p {
+  margin-bottom: 25px;
+  color: var(--gris-clair);
+  font-size: 1.25rem;
+}
+
+.hero .btn {
+  text-shadow: none;
+}
+
+/* ==================================================
+   14. ACTIONS DU HÉROS
+================================================== */
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.hero-actions .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 230px;
+  height: 60px;
+  line-height: 1;
+}
+
+/* ==================================================
+   15. COMPTE À REBOURS
+================================================== */
+
+.hero-countdown {
+  display: inline-block;
+  margin-bottom: 35px;
+  margin-left: auto;
+  color: var(--gris-clair);
+  text-shadow:
+    0 2px 10px var(--text-shadow-1),
+    0 4px 30px var(--text-shadow-2);
+}
+
+.countdown-title {
+  width: 100%;
+  margin-bottom: 8px;
+  color: var(--citron);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.countdown-items {
+  display: flex;
+  gap: 30px;
+}
+
+.hero-countdown .count-item {
+  text-align: center;
+}
+
+.hero-countdown .count-item span {
+  display: block;
+  color: var(--gris-clair);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.hero-countdown .count-item small {
+  display: block;
+  margin-top: 8px;
+  color: var(--gris-clair);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ==================================================
+   16. HÉROS DES PAGES INTERNES
+================================================== */
+
+.page-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-height: 280px;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  margin-bottom: var(--page-spacing);
+}
+
+.page-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(114, 228, 232, 0.12),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(114, 228, 232, 0.12),
+      transparent 30%
+    ),
+    linear-gradient(135deg, #d0d3d9 0%, #c4c7ce 50%, #a4a8b0 100%);
+}
+
+.page-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    repeating-linear-gradient(
+      115deg,
+      transparent 0,
+      transparent 42px,
+      rgba(43, 45, 51, 0.035) 43px,
+      rgba(43, 45, 51, 0.035) 44px,
+      transparent 45px,
+      transparent 74px
+    ),
+    repeating-linear-gradient(
+      65deg,
+      transparent 0,
+      transparent 68px,
+      rgba(43, 45, 51, 0.02) 69px,
+      rgba(43, 45, 51, 0.02) 70px,
+      transparent 71px,
+      transparent 110px
+    ),
+    linear-gradient(
+      135deg,
+      transparent 42%,
+      rgba(43, 45, 51, 0.025) 43%,
+      rgba(43, 45, 51, 0.025) 45%,
+      transparent 46%
+    ),
+    linear-gradient(
+      45deg,
+      transparent 42%,
+      rgba(43, 45, 51, 0.025) 43%,
+      rgba(43, 45, 51, 0.025) 45%,
+      transparent 46%
+    );
+
+  background-size:
+    240px 240px,
+    320px 320px,
+    180px 180px,
+    180px 180px;
+
+  background-position:
+    0 0,
+    30px 0,
+    0 0,
+    0 0;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(50% - var(--container-max-width) / 2),
+    transparent calc(50% - var(--container-max-width) / 2 + 60px),
+    transparent calc(50% + var(--container-max-width) / 2 - 60px),
+    #000 calc(50% + var(--container-max-width) / 2),
+    #000 100%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(50% - var(--container-max-width) / 2),
+    transparent calc(50% - var(--container-max-width) / 2 + 60px),
+    transparent calc(50% + var(--container-max-width) / 2 - 60px),
+    #000 calc(50% + var(--container-max-width) / 2),
+    #000 100%
+  );
+}
+
+.page-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 20px;
+  color: var(--gris-fonce);
+}
+
+.page-content h1 {
+  margin-bottom: 20px;
+  color: var(--gris-fonce);
+  font-size: 4rem;
+}
+
+.page-content p {
+  max-width: 650px;
+  color: var(--gris-fonce);
+  font-size: 1.15rem;
+}
+
+/* ==================================================
+   17. SECTION À PROPOS
+================================================== */
+
+.about-section .glass-image {
+  width: 100%;
+  height: auto;
+}
+
+.about-section p {
+  line-height: 1.7;
+}
+
+body[data-page="accueil"] .about-section {
+  padding-top: var(--page-spacing);
+}
+
+/* ==================================================
+   18. AFFICHE ET FLYER
+================================================== */
+
+.event-visuals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 40px;
+  width: 100%;
+  margin: 0;
+}
+
+.event-visual-card {
+  margin: 0;
+  text-align: center;
+}
+
+.event-visual-card h3 {
+  margin-bottom: 20px;
+  color: var(--citron);
+  font-size: 1.8rem;
+}
+
+.event-visual-card img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--bordure-avant);
+  border-radius: var(--radius);
+  transition:
+    transform var(--transition),
+    border-color var(--transition);
+}
+
+.event-visual-card img:hover {
+  border-color: var(--bordure-apres);
+  transform: scale(1.01);
+}
+
+/* ==================================================
+   18. GALERIE DE L'ACCUEIL
+================================================== */
+
+.gallery-grid {
+  column-count: 3;
+  column-gap: 20px;
+  margin-top: 20px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  margin-bottom: 20px;
+  border: 1px solid var(--bordure-avant);
+  border-radius: 20px;
+  transition:
+    transform var(--transition),
+    border-color var(--transition);
+}
+
+.gallery-grid img:hover {
+  border-color: var(--citron);
+  transform: scale(1.02);
+}
+
+body[data-page="accueil"] .gallery-section {
+  padding-bottom: calc(var(--page-spacing) - 20px);
+}
+/* ==================================================
+   19. BÉNÉVOLES
+================================================== */
+
+.volunteers-section {
+  position: relative;
+}
+
+.volunteers-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.volunteers-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  color: var(--gris);
+}
+
+.volunteers-content h2 {
+  margin: 20px 0;
+  font-size: 4rem;
+}
+
+.volunteers-content p {
+  margin-bottom: 20px;
+  line-height: 1.8;
+}
+
+.volunteers-section .glass-image {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==================================================
+   20. FAQ
+================================================== */
+
+.accordion-item {
+  margin-bottom: 15px;
+  overflow: hidden;
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure-avant);
+  border-radius: 20px !important;
+}
+
+.accordion-button {
+  color: var(--gris-clair);
+  background: var(--fond-carte);
+  font-weight: 700;
+}
+
+.accordion-button:not(.collapsed) {
+  color: var(--gris);
+  background: var(--fond-carte);
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  border-color: var(--bordure-apres);
+  box-shadow: none;
+}
+
+.accordion-collapse,
+.accordion-body {
+  color: var(--gris-clair);
+  background: transparent;
+}
+
+body[data-page="accueil"] .faq-section {
+  padding-bottom: calc(var(--page-spacing) - 20px);
+}
+
+/* ==================================================
+   21. TÉMOIGNAGES
+================================================== */
+
+.testimonial-card {
+  height: 100%;
+  padding: 30px;
+  color: var(--gris-clair);
+}
+
+.testimonial-card strong {
+  color: var(--gris);
+}
+
+.stars {
+  margin-bottom: 15px;
+  color: var(--citron);
+  font-size: 1.3rem;
+}
+
+/* ==================================================
+   22. NEWSLETTER ET RÉSEAUX SOCIAUX
+================================================== */
+
+.newsletter-card {
+  padding: 60px;
+  color: var(--gris);
+  text-align: center;
+}
+
+.newsletter-card h2 {
+  color: var(--citron);
+}
+
+.newsletter-card p {
+  color: var(--gris);
+}
+
+.newsletter-form {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.newsletter-form input {
+  width: 400px;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 50px;
+}
+
+.social-links-trail {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.social-links-trail a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  color: var(--citron);
+  border: 1px solid var(--citron);
+  border-radius: 50%;
+  font-size: 2rem;
+  transition:
+    color var(--transition),
+    background-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.social-links-trail a:hover,
+.social-links-trail a:focus-visible {
+  color: var(--gris-fonce);
+  background: var(--gris-clair);
+  transform: scale(1.01);
+  box-shadow:
+    0 0 12px var(--box-shadow-1),
+    0 0 24px var(--box-shadow-2);
+}
+
+#acces-description {
+  margin-bottom: 3rem;
+}
+
+/* ==================================================
+   23. CARTES DES COURSES
+================================================== */
+
+.course-card {
+  height: 100%;
+  overflow: hidden;
+}
+
+.course-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.course-body {
+  padding: 25px;
+  color: var(--gris);
+}
+
+.course-card h3 {
+  margin-top: 15px;
+  color: var(--gris-clair);
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.course-meta span {
+  padding: 6px 12px;
+  color: var(--citron);
+  border: 1px solid var(--citron);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.course-data {
+  margin: 20px 0;
+  padding: 0;
+  color: var(--gris);
+  list-style: none;
+}
+
+.course-data li {
+  margin-bottom: 8px;
+}
+
+.course-data li::before {
+  content: "✓";
+  margin-right: 8px;
+  color: var(--citron);
+  font-weight: 700;
+}
+
+/* ==================================================
+   24. EN-TÊTES DES CATÉGORIES DE COURSES
+================================================== */
+
+.courses-category .section-header,
+.youth-section .section-header,
+.children-section .section-header,
+.hiking-section .section-header {
+  display: inline-block;
+  color: var(--gris-clair);
+  border-radius: var(--radius);
+}
+
+/* ==================================================
+   25. RANDONNÉES
+================================================== */
+
+.hiking-card {
+  display: flex;
+  align-items: stretch;
+  padding: 0;
+}
+
+.hiking-card img {
+  flex: 0 0 50%;
+  width: 50%;
+  height: auto;
+  min-height: 100%;
+  object-fit: cover;
+}
+
+.hiking-card .course-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.hiking-card .badge {
+  align-self: flex-start;
+  width: fit-content;
+}
+
+/* Maintient le bouton en bas de la carte lorsque les textes diffèrent. */
+.hiking-card .btn-trail {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* ==================================================
+   26. COURSES ENFANTS
+================================================== */
+
+.children-section .course-card {
+  text-align: center;
+}
+
+.children-section .course-card img {
+  height: 180px;
+}
+
+.children-section .course-body {
+  padding: 40px 20px;
+}
+
+.children-section h3 {
+  margin-bottom: 10px;
+  color: var(--citron);
+  font-size: 2rem;
+}
+
+/* ==================================================
+   27. CARTES D'ACTUALITÉS
+================================================== */
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.news-card img {
+  flex-shrink: 0;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.news-card a {
+  color: var(--citron);
+}
+
+.news-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 25px;
+}
+
+.news-content h3 {
+  margin: 12px 0;
+}
+
+.news-content p {
+  flex: 1;
+}
+
+.news-content a {
+  margin-top: auto;
+}
+
+.news-date {
+  color: var(--citron);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.news-section .row,
+.news-section .col-lg-4 {
+  display: flex;
+}
+
+/* ==================================================
+   28. PARTENAIRES
+================================================== */
+
+.partners-section .section-header {
+  margin-bottom: 0;
+}
+
+body[data-page="accueil"] #partners-container {
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+}
+
+.partners-slider {
+  padding: 80px 0;
+  overflow: hidden;
+}
+
+.partners-track {
+  display: flex;
+  align-items: center;
+  gap: 100px;
+  width: max-content;
+  animation: partners-scroll 35s linear infinite;
+}
+
+.partners-track a {
+  flex-shrink: 0;
+}
+
+.partner-logo,
+.partners-track img {
+  width: 180px;
+  height: 90px;
+  object-fit: contain;
+  transition:
+    opacity var(--transition),
+    transform var(--transition),
+    filter var(--transition);
+}
+
+.partner-logo {
+  opacity: 0.9;
+}
+
+.partner-logo:hover,
+.partners-track img:hover {
+  transform: scale(1.05);
+}
+
+.partner-logo:hover {
+  opacity: 1;
+}
+
+.partner-logo.premium {
+  width: 380px;
+  height: 190px;
+  padding: 10px;
+  filter: drop-shadow(0 0 10px var(--drop-shadow-1))
+    drop-shadow(0 0 20px var(--drop-shadow-2))
+    drop-shadow(0 0 30px var(--drop-shadow-3));
+}
+
+.partner-logo.premium:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 15px var(--drop-shadow-1))
+    drop-shadow(0 0 25px var(--drop-shadow-4))
+    drop-shadow(0 0 35px var(--drop-shadow-5));
+}
+
+@keyframes partners-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==================================================
+   29. PAGE PARTENAIRES
+================================================== */
+
+.partners-page .partners-slider {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 120px 0;
+  overflow: visible;
+}
+
+.partners-page .partners-track {
+  gap: 140px;
+}
+
+.partners-page .partner-logo {
+  width: 420px;
+  height: 210px;
+  opacity: 1;
+}
+
+.partners-page .partner-logo:hover {
+  transform: scale(1.15);
+}
+
+.partners-page #partners-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.partners-page .partner-logo.premium {
+  width: 850px;
+  height: 425px;
+  padding: 50px;
+  filter: drop-shadow(0 0 15px var(--drop-shadow-1))
+    drop-shadow(0 0 35px var(--drop-shadow-4))
+    drop-shadow(0 0 60px var(--drop-shadow-5));
+}
+
+.partners-page .partner-logo.premium:hover {
+  transform: scale(1.12);
+}
+
+/* ==================================================
+   30. INFORMATIONS ET ACCÈS
+================================================== */
+
+.map-wrapper {
+  padding: 25px;
+  overflow: hidden;
+  background: var(--fond-carte);
+  border-radius: 30px;
+}
+
+.map-wrapper iframe {
+  width: 100%;
+  height: 550px;
+  border: 0;
+}
+
+.map-info-card {
+  margin-bottom: 20px;
+  padding: 30px;
+}
+
+body[data-page="inscrits"] .map-info-card,
+body[data-page="photos"] .map-info-card,
+body[data-page="contact"] .map-info-card,
+body[data-page="inscriptions"] #inscriptions-info .map-info-card {
+  margin-bottom: 0;
+}
+
+body[data-page="partenaires"] .map-info-card {
+  margin-bottom: 3rem;
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body[data-page="partenaires"] .partners-section {
+  padding-bottom: 0;
+}
+
+body[data-page="resultats"] .reglement-section,
+body[data-page="inscriptions"] .reglement-section,
+body[data-page="newsletters"] .reglement-section {
+  margin-bottom: var(--page-spacing);
+}
+
+body[data-page="resultats"] .reglement-section:last-child,
+body[data-page="inscriptions"] .reglement-section,
+body[data-page="newsletters"] .reglement-section:last-child {
+  margin-bottom: 0;
+}
+
+body[data-page="resultats"] .reglement-section,
+body[data-page="newsletters"] .reglement-section {
+  padding-bottom: 0;
+  padding-top: 0;
+}
+
+body[data-page="inscriptions"] .reglement-section:last-child {
+  padding-bottom: 0;
+}
+
+body[data-page="inscriptions"] .map-info-card:last-child {
+  margin-bottom: 0;
+}
+
+.map-info-card h2,
+.map-info-card h3 {
+  margin-bottom: 10px;
+  color: var(--gris-clair);
+}
+
+.map-info-card p {
+  color: var(--gris);
+}
+
+.map-info-card p:last-child {
+  margin-bottom: 0;
+}
+
+.map-info-card .btn-trail {
+  display: inline-block;
+  margin-top: 25px;
+}
+
+/* ==================================================
+   31. CARTE LEAFLET
+================================================== */
+
+#trail-map {
+  height: 650px;
+  overflow: hidden;
+  border: 1px solid var(--citron);
+  border-radius: var(--radius);
+}
+
+.leaflet-container {
+  border-radius: var(--radius);
+}
+
+.leaflet-popup-content {
+  font-weight: 600;
+}
+
+.custom-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+/* ==================================================
+   32. PARKINGS
+================================================== */
+
+.parking-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.parking-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 20px;
+}
+
+.parking-info {
+  min-width: 0;
+}
+
+.parking-info h4 {
+  margin-bottom: 4px;
+  font-size: 1.5rem;
+}
+
+.parking-info p {
+  margin: 0;
+}
+
+.parking-card .btn {
+  flex-shrink: 0;
+  padding: 10px 18px;
+  font-size: 0.85rem;
+}
+
+/* ==================================================
+   33. PROGRAMME
+================================================== */
+
+.programme-timeline {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.programme-item {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.programme-item:last-child {
+  margin-bottom: 0;
+}
+
+.programme-time {
+  min-width: 100px;
+  color: var(--citron);
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.programme-card {
+  flex: 1;
+  padding: 25px;
+}
+
+.programme-card h3 {
+  margin-bottom: 10px;
+  color: var(--gris-clair);
+}
+
+.programme-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==================================================
+   34. PDF ET RÈGLEMENT
+================================================== */
+
+.reglement-section {
+  padding-bottom: var(--page-spacing);
+}
+
+.pdf-card {
+  max-width: 850px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure-avant);
+  border-radius: var(--radius);
+}
+
+.pdf-card iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.414;
+  border: none;
+}
+
+.pdf-actions {
+  padding: 30px;
+  text-align: center;
+}
+
+.pdf-card-landscape {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pdf-card-landscape iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.414 / 1;
+  border: none;
+}
+
+/* ==================================================
+   35. TABLEAUX D'INSCRIPTION
+================================================== */
+
+.table-responsive {
+  border: 1px solid var(--bordure-avant);
+  border-radius: var(--radius);
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table-dark {
+  --bs-table-bg: rgba(15, 16, 18, 0.55);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.06);
+  --bs-table-color: var(--gris-clair);
+  --bs-table-striped-color: var(--gris-clair);
+  --bs-table-border-color: var(--bordure-avant);
+}
+
+.table th,
+.table td {
+  padding: 16px;
+  vertical-align: middle;
+}
+
+.table thead th {
+  color: var(--citron);
+  font-weight: 700;
+}
+
+/* ==================================================
+   36. PHOTOS
+================================================== */
+
+.photo-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--bordure-avant);
+}
+
+.photo-link:last-child {
+  border-bottom: none;
+}
+
+.photo-link h4 {
+  margin: 0;
+}
+
+/* ==================================================
+   37. FOOTER
+================================================== */
+
+footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  color: var(--citron);
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--separator);
+  opacity: 0.6;
+}
+
+.footer-bottom,
+.footer-copy {
+  width: 100%;
+  text-align: center;
+}
+
+/* ==================================================
+   38. RETOUR EN HAUT
+================================================== */
+
+#backToTop {
+  position: fixed;
+  right: 40px;
+  bottom: 25px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  color: var(--gris-fonce);
+  background: var(--citron);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  cursor: pointer;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    visibility var(--transition),
+    opacity var(--transition),
+    color var(--transition),
+    background-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+#backToTop.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+#backToTop:hover,
+#backToTop:focus-visible {
+  color: var(--gris-fonce);
+  background: var(--gris-clair);
+  transform: scale(1.01);
+  box-shadow:
+    0 0 12px var(--box-shadow-1),
+    0 0 24px var(--box-shadow-2);
+}
+
+/* ==================================================
+   39. ANIMATION D'APPARITION
+================================================== */
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==================================================
+   41. EN-TÊTE DU SÉLECTEUR
+================================================== */
+
+.parcours-selector-header {
+  max-width: 760px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.parcours-selector-header h2 {
+  margin: 10px 0 16px;
+  color: var(--gris-clair);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.parcours-selector-header p {
+  margin: 0;
+  color: var(--gris);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* ==================================================
+   42. CATÉGORIES DES PARCOURS
+================================================== */
+
+.parcours-categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.parcours-category-button {
+  padding: 11px 22px;
+  color: var(--gris-clair);
+  background: transparent;
+  border: 1px solid var(--bordure-avant);
+  border-radius: 50px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    color var(--transition),
+    background-color var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.parcours-category-button:hover,
+.parcours-category-button:focus-visible {
+  color: var(--citron);
+  border-color: var(--bordure-apres);
+}
+
+.parcours-category-button.active {
+  color: var(--gris-fonce);
+  background: var(--citron);
+  border-color: var(--citron);
+}
+
+/* ==================================================
+   43. SÉLECTEUR DES PARCOURS
+================================================== */
+
+.parcours-selector {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 18px;
+  background: var(--background-parcours-selector);
+  border: 1px solid var(--bordure-avant);
+  border-radius: 50px;
+}
+
+.parcours-selector-button {
+  padding: 13px 24px;
+  color: var(--gris);
+  background: transparent;
+  border: none;
+  border-radius: 50px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    color var(--transition),
+    background-color var(--transition),
+    transform var(--transition);
+}
+
+.parcours-selector-button:hover,
+.parcours-selector-button:focus-visible {
+  color: var(--gris-clair);
+  background: var(--parcours-selector-button-hover);
+}
+
+.parcours-selector-button.active {
+  color: var(--gris-fonce);
+  background: var(--gris-clair);
+}
+
+/* ==================================================
+   44. VUE DU PARCOURS
+================================================== */
+
+.parcours-view {
+  min-height: 500px;
+}
+
+.parcours-detail {
+  animation: parcours-fade 0.45s ease both;
+}
+
+@keyframes parcours-fade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================================================
+   45. EN-TÊTE DU PARCOURS
+================================================== */
+
+.parcours-detail-header {
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.parcours-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.parcours-heading-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.parcours-kicker {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--citron);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.parcours-title {
+  margin: 0 0 18px;
+  color: var(--gris-clair);
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  line-height: 1;
+}
+
+.parcours-description {
+  max-width: 760px;
+  margin: 0;
+}
+
+.parcours-description p {
+  margin: 0;
+  color: var(--gris);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.parcours-level {
+  flex-shrink: 0;
+  padding: 10px 18px;
+  color: var(--gris-fonce);
+  background: var(--citron);
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ==================================================
+   46. CHIFFRES CLÉS DU PARCOURS
+================================================== */
+
+.parcours-key-data {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 1px solid var(--bordure-avant);
+  border-bottom: 1px solid var(--bordure-avant);
+}
+
+.parcours-data-item {
+  position: relative;
+  min-width: 0;
+  padding: 25px 20px;
+  text-align: center;
+}
+
+.parcours-data-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  right: 0;
+  width: 1px;
+  height: 60%;
+  background: var(--bordure-avant);
+}
+
+.parcours-data-item i {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--citron);
+  font-size: 1.35rem;
+}
+
+.parcours-data-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--gris);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.parcours-data-value {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--gris-clair);
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(1.15rem, 2vw, 1.8rem);
+  font-weight: 800;
+}
+
+/* ==================================================
+   47. TÉLÉCHARGEMENT GPX
+================================================== */
+
+.parcours-download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  margin-bottom: var(--page-spacing);
+  padding: 30px 0;
+  border-bottom: 1px solid var(--bordure-avant);
+}
+
+.parcours-download-text {
+  max-width: 700px;
+}
+
+.parcours-download-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--citron);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.parcours-download-text p {
+  margin: 0;
+  color: var(--gris);
+  line-height: 1.7;
+}
+
+.parcours-gpx-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.parcours-gpx-button i {
+  font-size: 1.1rem;
+}
+
+/* ==================================================
+   48. CARTE DU PARCOURS
+================================================== */
+
+.parcours-visual-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+
+.parcours-visual-heading h3 {
+  margin: 0;
+  color: var(--gris-clair);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.parcours-visual-heading span {
+  flex-shrink: 0;
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.parcours-map-image {
+  overflow: hidden;
+  background: var(--background-parcours-selector);
+  border: 1px solid var(--bordure-avant);
+  border-radius: var(--radius);
+}
+
+.parcours-map-image img {
+  width: 100%;
+  max-height: 720px;
+  object-fit: contain;
+  transition: transform 0.6s ease;
+}
+
+.parcours-map-image:hover img {
+  transform: scale(1.01);
+}
+
+/* ==================================================
+   49. PROFIL ALTIMÉTRIQUE
+================================================== */
+
+.parcours-profile-header {
+  margin-bottom: 20px;
+}
+
+.parcours-profile-header h3 {
+  margin: 0 0 8px;
+  color: var(--gris-clair);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.parcours-profile-header p {
+  margin: 0;
+  color: var(--gris);
+}
+
+.parcours-profile-image {
+  padding: 24px;
+  overflow: hidden;
+  background: var(--background-parcours-selector);
+  border-top: 1px solid var(--bordure-avant);
+  border-bottom: 1px solid var(--bordure-avant);
+  border-radius: var(--radius);
+}
+
+.parcours-profile-image img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+}
+
+/* ==================================================
+   50. SERVICES ET RAVITAILLEMENTS
+================================================== */
+
+.parcours-services-header {
+  margin-bottom: 20px;
+}
+
+.parcours-services-header h3 {
+  margin: 0 0 8px;
+  color: var(--gris-clair);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.parcours-services-header p {
+  margin: 0;
+  color: var(--gris);
+}
+
+body[data-page="parcours"] .parcours-services {
+  padding-bottom: 0;
+}
+
+/* ==================================================
+   51. CHRONOLOGIE DES RAVITAILLEMENTS
+================================================== */
+
+.parcours-timeline {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  padding: 20px 0 0;
+}
+
+.parcours-timeline-point {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.parcours-timeline-point::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--bordure-apres);
+}
+
+.parcours-timeline-point:first-child::before {
+  left: 50%;
+  width: 50%;
+}
+
+.parcours-timeline-point:last-child::before {
+  width: 50%;
+}
+
+.parcours-timeline-marker {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0 auto 15px;
+  background: var(--gris-fonce);
+  border: 5px solid var(--citron);
+  border-radius: 50%;
+}
+
+.parcours-timeline-point:first-child .parcours-timeline-marker,
+.parcours-timeline-point:last-child .parcours-timeline-marker {
+  background: var(--citron);
+}
+
+.parcours-timeline-title {
+  display: block;
+  padding: 0 5px;
+  color: var(--gris-clair);
+  font-size: 0.85rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.parcours-timeline-distance {
+  display: block;
+  margin-top: 4px;
+  color: var(--citron);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* ==================================================
+   52. PARCOURS AUTONOME
+================================================== */
+
+.parcours-autonomous {
+  padding: 22px 0;
+  color: var(--gris);
+  border-top: 1px solid var(--bordure-avant);
+  border-bottom: 1px solid var(--bordure-avant);
+  text-align: center;
+}
+
+.parcours-autonomous i {
+  margin-right: 8px;
+  color: var(--citron);
+}
+
+/* ==================================================
+   53. ÉTAT VIDE
+================================================== */
+
+.parcours-empty {
+  padding: 80px 20px;
+  color: var(--gris);
+  text-align: center;
+}
+
+.parcours-empty i {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--citron);
+  font-size: 3rem;
+}
+
+.parcours-empty p {
+  margin: 0;
+}
+
+/* ==================================================
+   54. RESPONSIVE TABLETTE
+   Écrans jusqu'à 991 px
+================================================== */
+
+@media (max-width: 991px) {
+  /* --------------------------------------------------
+     HÉROS DE L'ACCUEIL
+  -------------------------------------------------- */
+
+  .hero-card {
+    min-height: 700px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-content {
+    margin-right: auto;
+    padding: 50px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 3.5rem;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  /* --------------------------------------------------
+     HÉROS DES PAGES INTERNES
+  -------------------------------------------------- */
+
+  .page-content h1 {
+    font-size: 3rem;
+  }
+
+  /* --------------------------------------------------
+     COURSES
+  -------------------------------------------------- */
+
+  .course-meta {
+    justify-content: center;
+  }
+
+  /* --------------------------------------------------
+     GALERIE
+  -------------------------------------------------- */
+
+  .gallery-grid {
+    column-count: 2;
+  }
+
+  /* --------------------------------------------------
+     ACTUALITÉS
+  -------------------------------------------------- */
+
+  .news-section .row,
+  .news-section .col-lg-4 {
+    display: block;
+  }
+
+  .news-card {
+    height: auto;
+  }
+
+  /* --------------------------------------------------
+     NEWSLETTER
+  -------------------------------------------------- */
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .newsletter-form input {
+    width: 100%;
+  }
+
+  /* --------------------------------------------------
+     BÉNÉVOLES
+  -------------------------------------------------- */
+
+  .volunteers-content {
+    margin: auto;
+    text-align: center;
+  }
+
+  .volunteers-content h2 {
+    font-size: 3rem;
+  }
+
+  /* --------------------------------------------------
+     PARKINGS
+  -------------------------------------------------- */
+
+  .parking-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* --------------------------------------------------
+     PARTENAIRES DE L'ACCUEIL
+  -------------------------------------------------- */
+
+  .partner-logo,
+  .partners-track img {
+    width: 150px;
+    height: 75px;
+  }
+
+  .partner-logo.premium {
+    width: 280px;
+    height: 140px;
+    padding: 20px;
+  }
+
+  /* --------------------------------------------------
+     PAGE PARCOURS : CHIFFRES CLÉS
+  -------------------------------------------------- */
+
+  .parcours-key-data {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .parcours-data-item:nth-child(3)::after {
+    display: none;
+  }
+
+  .parcours-data-item:nth-child(-n + 3) {
+    border-bottom: 1px solid var(--bordure-avant);
+  }
+}
+
+/* ==================================================
+   55. RESPONSIVE TABLETTE ET MOBILE LARGE
+   Écrans jusqu'à 768 px
+================================================== */
+
+@media (max-width: 768px) {
+  /* --------------------------------------------------
+     HÉROS DE L'ACCUEIL
+  -------------------------------------------------- */
+
+  .hero {
+    min-height: auto;
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .hero-card {
+    min-height: 620px;
+    border-radius: 24px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+  }
+
+  .hero-date {
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+  }
+
+  /* --------------------------------------------------
+     COMPTE À REBOURS
+  -------------------------------------------------- */
+
+  .hero-countdown {
+    margin-left: 0;
+  }
+
+  .countdown-title {
+    text-align: center;
+  }
+
+  .countdown-items {
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .hero-countdown .count-item span {
+    font-size: 1.8rem;
+  }
+
+  /* --------------------------------------------------
+     ACTIONS DU HÉROS
+  -------------------------------------------------- */
+
+  .hero-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-actions .btn {
+    min-width: 200px;
+  }
+
+  /* --------------------------------------------------
+     PAGE D'ACCUEIL
+  -------------------------------------------------- */
+
+  body[data-page="accueil"] .hero {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  body[data-page="accueil"] .hero-card {
+    min-height: 100svh;
+  }
+
+  /* --------------------------------------------------
+     SECTION À PROPOS
+  -------------------------------------------------- */
+
+  .about-section .row {
+    text-align: center;
+  }
+
+  /* --------------------------------------------------
+     TÉMOIGNAGES
+  -------------------------------------------------- */
+
+  .testimonial-card {
+    text-align: center;
+  }
+
+  /* --------------------------------------------------
+     BÉNÉVOLES
+  -------------------------------------------------- */
+
+  .volunteers-content {
+    margin: auto;
+    text-align: center;
+  }
+
+  .volunteers-content h2 {
+    font-size: 3rem;
+  }
+
+  /* --------------------------------------------------
+     NEWSLETTER
+  -------------------------------------------------- */
+
+  .newsletter-card {
+    padding: 40px;
+  }
+
+  /* --------------------------------------------------
+     RÉSEAUX SOCIAUX
+  -------------------------------------------------- */
+
+  .social-links-trail {
+    gap: 15px;
+  }
+
+  .social-links-trail a {
+    width: 60px;
+    height: 60px;
+    font-size: 1.6rem;
+  }
+
+  /* --------------------------------------------------
+     ACCÈS ET CARTE
+  -------------------------------------------------- */
+
+  #trail-map {
+    height: 500px;
+  }
+
+  .map-info-card {
+    text-align: center;
+  }
+
+  /* --------------------------------------------------
+     PDF
+  -------------------------------------------------- */
+
+  .pdf-card iframe {
+    height: 700px;
+    aspect-ratio: auto;
+  }
+
+  .pdf-card-landscape iframe {
+    height: auto;
+    aspect-ratio: 1.414 / 1;
+  }
+
+  #pdf-container > .reglement-section {
+    padding-top: 0;
+  }
+
+  #resultats-container > .reglement-section:last-child,
+  #newsletters-container > .reglement-section:last-child,
+  #pdf-container > .reglement-section:last-child {
+    padding-bottom: 0;
+  }
+
+  /* --------------------------------------------------
+     PAGE PARTENAIRES
+  -------------------------------------------------- */
+
+  .partners-page .partner-logo {
+    width: 180px;
+    height: 90px;
+  }
+
+  .partners-page .partner-logo.premium {
+    width: 320px;
+    height: 160px;
+    padding: 20px;
+  }
+
+  .partners-page .partners-track {
+    gap: 80px;
+  }
+
+  /* --------------------------------------------------
+     PHOTOS
+  -------------------------------------------------- */
+
+  .photo-link {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .photo-link .btn {
+    width: 100%;
+  }
+
+  /* --------------------------------------------------
+     PAGE PARCOURS : EN-TÊTE
+  -------------------------------------------------- */
+
+  .parcours-heading {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .parcours-level {
+    align-self: flex-start;
+  }
+
+  /* --------------------------------------------------
+     PAGE PARCOURS : SÉLECTEUR
+  -------------------------------------------------- */
+
+  .parcours-selector {
+    border-radius: var(--radius);
+  }
+
+  /* --------------------------------------------------
+     PAGE PARCOURS : TÉLÉCHARGEMENT
+  -------------------------------------------------- */
+
+  .parcours-download {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .parcours-gpx-button {
+    width: 100%;
+  }
+
+  /* --------------------------------------------------
+     PAGE PARCOURS : CARTE
+  -------------------------------------------------- */
+
+  .parcours-visual-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .parcours-visual-heading span {
+    flex-shrink: 1;
+  }
+
+  /* --------------------------------------------------
+     PAGE PARCOURS : PROFIL
+  -------------------------------------------------- */
+
+  .parcours-profile-image {
+    padding: 15px;
+  }
+
+  /* --------------------------------------------------
+     PAGE PARCOURS : CHRONOLOGIE
+  -------------------------------------------------- */
+
+  .parcours-timeline {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding-left: 10px;
+  }
+
+  .parcours-timeline-point {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-columns: 35px minmax(0, 1fr);
+    min-height: 72px;
+    text-align: left;
+  }
+
+  .parcours-timeline-point::before {
+    top: 0;
+    left: 9px;
+    width: 2px;
+    height: 100%;
+  }
+
+  .parcours-timeline-point:first-child::before {
+    top: 10px;
+    left: 9px;
+    width: 2px;
+    height: calc(100% - 10px);
+  }
+
+  .parcours-timeline-point:last-child::before {
+    left: 9px;
+    width: 2px;
+    height: 10px;
+  }
+
+  .parcours-timeline-marker {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    margin: 0;
+  }
+
+  .parcours-timeline-title {
+    grid-row: 1;
+    grid-column: 2;
+    padding: 0;
+  }
+
+  .parcours-timeline-distance {
+    grid-row: 2;
+    grid-column: 2;
+    margin-top: 3px;
+  }
+}
+
+/* ==================================================
+   56. RESPONSIVE MOBILE
+   Écrans jusqu'à 576 px
+================================================== */
+
+@media (max-width: 576px) {
+  /* --------------------------------------------------
+     STRUCTURE GLOBALE
+  -------------------------------------------------- */
+
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  /*section {
+    padding: 40px 0;
+  }*/
+
+  :root {
+    --page-spacing: 40px;
+  }
+
+  .section-header {
+    margin-bottom: 35px;
+  }
+
+  /* --------------------------------------------------
+     AFFICHE ET FLYER
+  -------------------------------------------------- */
+
+  .event-visuals-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .event-visual-card h3 {
+    font-size: 1.5rem;
+  }
+
+  /* --------------------------------------------------
+     MENU ET RETOUR EN HAUT
+  -------------------------------------------------- */
+
+  .menu-toggle {
+    top: 20px;
+    right: 20px;
+    left: auto;
+    width: 52px;
+    height: 52px;
+  }
+
+  .menu-dropdown {
+    top: 82px !important;
+    right: 20px !important;
+    left: auto !important;
+    width: calc(100vw - 40px);
+    min-width: 0;
+    max-width: none;
+    max-height: calc(100dvh - 102px);
+    padding: 12px;
+    border-radius: 20px;
+  }
+
+  .menu-dropdown .dropdown-item {
+    padding: 9px 12px;
+  }
+
+  .menu-dropdown .dropdown-header {
+    padding: 11px 12px 7px;
+  }
+
+  #backToTop {
+    right: 20px;
+    bottom: 20px;
+    left: auto;
+  }
+
+  /* --------------------------------------------------
+     HÉROS DE L'ACCUEIL
+  -------------------------------------------------- */
+
+  .hero {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-video {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-card {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100svh;
+    border-radius: 0 0 24px 24px;
+  }
+
+  .hero-content {
+    padding: 25px 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 13vw, 3rem);
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hero-date {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
+
+  .hero-badge {
+    padding: 8px 14px;
+    font-size: 0.75rem;
+  }
+
+  /* --------------------------------------------------
+     COMPTE À REBOURS
+  -------------------------------------------------- */
+
+  .countdown-items {
+    gap: 12px;
+  }
+
+  .hero-countdown .count-item span {
+    font-size: 1.6rem;
+  }
+
+  .hero-countdown .count-item small {
+    font-size: 0.65rem;
+  }
+
+  /* --------------------------------------------------
+     HÉROS DES PAGES INTERNES
+  -------------------------------------------------- */
+
+  .page-content h1 {
+    font-size: 2.3rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* --------------------------------------------------
+     SECTION À PROPOS
+  -------------------------------------------------- */
+
+  body[data-page="accueil"] .about-section .container {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  body[data-page="accueil"] .about-section .row {
+    justify-content: center;
+    width: 100%;
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  body[data-page="accueil"] .about-section [class*="col-"] {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  body[data-page="accueil"] .about-section .glass-image {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  /* --------------------------------------------------
+     CARTES DE COURSES
+  -------------------------------------------------- */
+
+  .course-meta {
+    justify-content: flex-start;
+  }
+
+  .course-card h3 {
+    font-size: 1.7rem;
+  }
+
+  .courses-category .section-header,
+  .youth-section .section-header,
+  .children-section .section-header,
+  .hiking-section .section-header {
+    display: block;
+    padding: 15px 20px;
+  }
+
+  /* --------------------------------------------------
+     CARTES HORIZONTALES
+  -------------------------------------------------- */
+
+  .hiking-card,
+  .split-card {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .hiking-card img,
+  .split-card img {
+    flex: none;
+    width: 100%;
+    height: 220px;
+    min-height: 0;
+    object-fit: cover;
+  }
+
+  .hiking-card .course-body,
+  .split-card .course-body {
+    flex: none;
+    width: 100%;
+  }
+
+  /* --------------------------------------------------
+     GALERIE
+  -------------------------------------------------- */
+
+  .gallery-grid {
+    column-count: 1;
+  }
+
+  body[data-page="accueil"] .gallery-section,
+  body[data-page="accueil"] .faq-section {
+    padding-bottom: var(--page-spacing);
+  }
+
+  /* --------------------------------------------------
+     BÉNÉVOLES
+  -------------------------------------------------- */
+
+  .volunteers-content h2 {
+    font-size: 2.5rem;
+  }
+
+  /* --------------------------------------------------
+     NEWSLETTER
+  -------------------------------------------------- */
+
+  .newsletter-card {
+    padding: 35px 25px;
+  }
+
+  /* --------------------------------------------------
+     PARTENAIRES DE L'ACCUEIL
+  -------------------------------------------------- */
+
+  .partners-track {
+    gap: 60px;
+  }
+
+  .partner-logo,
+  .partners-track img {
+    width: 120px;
+    height: 60px;
+  }
+
+  .partner-logo.premium {
+    width: 220px;
+    height: 110px;
+    padding: 15px;
+  }
+
+  /* --------------------------------------------------
+     PAGE PARTENAIRES
+  -------------------------------------------------- */
+
+  .partners-page .partners-slider {
+    padding: 100px 0;
+  }
+
+  .partners-page .partners-track {
+    gap: 60px;
+  }
+
+  .partners-page .partner-logo {
+    width: 160px;
+    height: 80px;
+  }
+
+  .partners-page .partner-logo.premium {
+    width: 280px;
+    height: 140px;
+    padding: 18px;
+  }
+
+  /* --------------------------------------------------
+     PARKINGS
+  -------------------------------------------------- */
+
+  .parking-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .parking-card {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .parking-card .btn {
+    width: 100%;
+  }
+
+  /* --------------------------------------------------
+     PROGRAMME
+  -------------------------------------------------- */
+
+  .programme-item {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .programme-time {
+    min-width: 0;
+  }
+
+  /* --------------------------------------------------
+     PDF
+  -------------------------------------------------- */
+
+  .pdf-card iframe {
+    height: 550px;
+  }
+
+  .pdf-card-landscape iframe {
+    height: auto;
+    aspect-ratio: 1.414 / 1;
+  }
+
+  .pdf-actions {
+    padding: 20px;
+  }
+
+  .pdf-actions .btn {
+    width: 100%;
+    white-space: normal;
+  }
+
+  /* --------------------------------------------------
+     TABLEAUX
+  -------------------------------------------------- */
+
+  .table th,
+  .table td {
+    min-width: 120px;
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+
+  .table th:first-child,
+  .table td:first-child {
+    min-width: 170px;
+  }
+
+  /* --------------------------------------------------
+     PHOTOS
+  -------------------------------------------------- */
+
+  .photo-link {
+    gap: 15px;
+  }
+
+  .photo-link h4 {
+    font-size: 1.2rem;
+  }
+
+  /* --------------------------------------------------
+     CARTE LEAFLET
+  -------------------------------------------------- */
+
+  #trail-map {
+    height: 420px;
+  }
+
+  /* --------------------------------------------------
+     PAGE PARCOURS : ESPACEMENTS
+  -------------------------------------------------- */
+
+  .parcours-selector-section {
+    padding-top: 30px;
+    padding-bottom: 20px;
+  }
+
+  .parcours-section {
+    padding-top: 25px;
+    padding-bottom: 80px;
+  }
+
+  /* --------------------------------------------------
+     PAGE PARCOURS : SÉLECTEURS
+  -------------------------------------------------- */
+
+  .parcours-categories,
+  .parcours-selector {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .parcours-category-button,
+  .parcours-selector-button {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* --------------------------------------------------
+     PAGE PARCOURS : EN-TÊTE
+  -------------------------------------------------- */
+
+  .parcours-detail-header {
+    margin-bottom: 30px;
+  }
+
+  .parcours-title {
+    font-size: 2.3rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* --------------------------------------------------
+     PAGE PARCOURS : CHIFFRES CLÉS
+  -------------------------------------------------- */
+
+  .parcours-key-data {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .parcours-data-item {
+    padding: 22px 12px;
+  }
+
+  .parcours-data-item:nth-child(3)::after {
+    display: block;
+  }
+
+  .parcours-data-item:nth-child(even)::after {
+    display: none;
+  }
+
+  .parcours-data-item:nth-child(-n + 4) {
+    border-bottom: 1px solid var(--bordure-avant);
+  }
+
+  .parcours-data-value {
+    font-size: 1.2rem;
+  }
+
+  /* --------------------------------------------------
+     PAGE PARCOURS : CARTE ET PROFIL
+  -------------------------------------------------- */
+
+  .parcours-map-image,
+  .parcours-profile-image {
+    border-radius: 16px;
+  }
+
+  /* --------------------------------------------------
+     PAGE PARCOURS : TÉLÉCHARGEMENT
+  -------------------------------------------------- */
+
+  .parcours-gpx-button {
+    padding-right: 18px;
+    padding-left: 18px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* --------------------------------------------------
+     PROTECTION CONTRE LES DÉBORDEMENTS
+  -------------------------------------------------- */
+
+  body[data-page="accueil"] .container,
+  body[data-page="accueil"] section {
+    max-width: 100%;
+  }
+
+  body[data-page="accueil"] .partners-slider,
+  body[data-page="accueil"] .gallery-grid,
+  body[data-page="accueil"] #trail-map {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body[data-page="accueil"] #partners-container {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    overflow: hidden;
+  }
+}
+
+/* ==================================================
+   57. ACCESSIBILITÉ : RÉDUCTION DES ANIMATIONS
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .partners-track {
+    animation: none;
+  }
+}
