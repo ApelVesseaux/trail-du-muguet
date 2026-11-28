@@ -42,8 +42,30 @@ const TRAIL_DATA = {
 
     schema: {
       startDate: "2027-05-01T09:15:00+02:00",
-      placeName: "Vesseaux",
-      address: "Vesseaux, Ardèche, France",
+
+      endDate: "2027-05-01T18:00:00+02:00",
+
+      description:
+        "Le Trail du Muguet est une journée sportive organisée à Vesseaux en Ardèche, avec des courses nature pour adultes et jeunes ainsi que des randonnées.",
+
+      image:
+        "https://apelvesseaux.github.io/trail-du-muguet/assets/img/accueil/affiche.webp",
+
+      eventStatus: "https://schema.org/EventScheduled",
+
+      placeName: "Espace Séraphin Gimbert",
+      address: {
+        streetAddress: "190 Chemin de l'Hermas",
+        postalCode: "07200",
+        addressLocality: "Vesseaux",
+        addressRegion: "Ardèche",
+        addressCountry: "FR",
+      },
+
+      organizer: {
+        name: ORGANISATION.nom,
+        url: "https://apelvesseaux.github.io/trail-du-muguet/",
+      },
     },
   },
 
@@ -484,12 +506,12 @@ const PROGRAMME = [
   },
 
   {
-    id: "prog-14",
+    id: "prog-15",
     heure: "Sur place",
     titre:
       "- Atelier récupération avec ostéopathe<br>- Mise à disposition de douches<br>- Buvettes et Snack",
     description: "",
-    type: "jeunes",
+    type: "organisation",
   },
 ];
 

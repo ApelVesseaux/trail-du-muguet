@@ -241,19 +241,42 @@ if (jsonLd) {
   jsonLd.textContent = JSON.stringify(
     {
       "@context": "https://schema.org",
-
       "@type": "SportsEvent",
 
       name: `${TRAIL_DATA.event.name} ${TRAIL_DATA.event.edition}`,
 
+      description: TRAIL_DATA.event.schema.description,
+
+      image: [TRAIL_DATA.event.schema.image],
+
       startDate: TRAIL_DATA.event.schema.startDate,
+
+      endDate: TRAIL_DATA.event.schema.endDate,
+
+      eventStatus: TRAIL_DATA.event.schema.eventStatus,
+
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+
+      url: "https://apelvesseaux.github.io/trail-du-muguet/",
 
       location: {
         "@type": "Place",
-
         name: TRAIL_DATA.event.schema.placeName,
 
-        address: TRAIL_DATA.event.schema.address,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: TRAIL_DATA.event.schema.address.streetAddress,
+          postalCode: TRAIL_DATA.event.schema.address.postalCode,
+          addressLocality: TRAIL_DATA.event.schema.address.addressLocality,
+          addressRegion: TRAIL_DATA.event.schema.address.addressRegion,
+          addressCountry: TRAIL_DATA.event.schema.address.addressCountry,
+        },
+      },
+
+      organizer: {
+        "@type": "Organization",
+        name: TRAIL_DATA.event.schema.organizer.name,
+        url: TRAIL_DATA.event.schema.organizer.url,
       },
     },
     null,
