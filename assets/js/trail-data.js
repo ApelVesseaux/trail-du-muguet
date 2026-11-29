@@ -25,7 +25,7 @@ const EMAIL_CONTACT = "trailmuguetvesseaux@laposte.net";
 // TELEPHONE
 // ========================================
 
-const PHONE_CONTACT = "06 12 34 56 78";
+const PHONE_CONTACT = "04 75 93 79 36";
 
 // ========================================
 // TRAIL DU MUGUET 2027
@@ -142,7 +142,7 @@ const TRAIL_DATA = {
       badge: "Nés en 2010 et 2011",
       badgeClass: "badge-medium",
       image: "assets/img/courses/trail-jeunes1.webp",
-      description: "Première découverte du trail",
+      description: "Esprit trail grandeur nature",
     },
 
     {
@@ -158,7 +158,7 @@ const TRAIL_DATA = {
       badge: "Nés en 2012 et 2013",
       badgeClass: "badge-easy",
       image: "assets/img/courses/trail-jeunes2.webp",
-      description: "Parcours technique",
+      description: "Découverte du trail",
     },
 
     {
@@ -174,7 +174,7 @@ const TRAIL_DATA = {
       badge: "Nés en 2014 et 2015",
       badgeClass: "badge-family",
       image: "assets/img/courses/trail-jeunes3.webp",
-      description: "Parcours technique",
+      description: "Initiation à la course nature",
     },
   ],
 
@@ -244,7 +244,7 @@ const TRAIL_DATA = {
 const parcoursDetails = {
   "trail-adulte1": {
     descriptionLongue:
-      "Un parcours découverte accessible à tous permettant de s'initier au trail sur les sentiers autour de Vesseaux.",
+      "L'épreuve reine du Trail du Muguet. Ce parcours de 24 km et 835 m de dénivelé positif emmène les coureurs à travers les sentiers et forêts des hauteurs de Vesseaux. Entre montées exigeantes, descentes techniques et magnifiques points de vue sur les reliefs ardéchois, cette course offre une expérience trail complète aux coureurs confirmés.",
 
     profil: "assets/img/parcours/trail-adulte1-profil.webp",
 
@@ -270,7 +270,7 @@ const parcoursDetails = {
 
   "trail-adulte2": {
     descriptionLongue:
-      "Un parcours varié alternant chemins forestiers et pistes roulantes avec un premier aperçu du relief ardéchois.",
+      "Un parcours idéal pour découvrir l'univers du trail ou se challenger sur une distance intermédiaire. Avec ses 13 km et 421 m de dénivelé positif, 'Le Brin qui pique' alterne chemins forestiers, monotraces et portions plus roulantes, offrant un bel aperçu des paysages naturels qui entourent Vesseaux.",
 
     profil: "assets/img/parcours/trail-adulte2-profil.webp",
 
@@ -296,7 +296,7 @@ const parcoursDetails = {
 
   "trail-adulte3": {
     descriptionLongue:
-      "Un véritable parcours trail avec de belles montées, des descentes techniques et plusieurs points de vue.",
+      "Accessible à tous, ce parcours de 8 km et 268 m de dénivelé positif permet de s'initier au trail dans une ambiance conviviale. Son tracé varié emprunte les sentiers autour de Vesseaux avec juste ce qu'il faut de montées et de relances pour découvrir les sensations de la course nature tout en profitant des paysages ardéchois.",
 
     profil: "assets/img/parcours/trail-adulte3-profil.webp",
 
@@ -318,7 +318,7 @@ const parcoursDetails = {
 
   "trail-jeunes1": {
     descriptionLongue:
-      "Parcours adapté aux jeunes coureurs souhaitant découvrir le trail en toute sécurité.",
+      "Une véritable course nature destinée aux cadets. Avec ses 8 km et 268 m de dénivelé positif, ce parcours emprunte les sentiers autour de Vesseaux et constitue un beau défi sportif pour les jeunes traileurs en quête de dépassement de soi.",
 
     profil: "assets/img/parcours/trail-jeunes1-profil.webp",
 
@@ -331,7 +331,7 @@ const parcoursDetails = {
 
   "trail-jeunes2": {
     descriptionLongue:
-      "Un parcours plus technique offrant un premier défi sportif aux jeunes participants.",
+      "Un parcours dynamique conçu pour les minimes. Ses 3,7 km et 111 m de dénivelé positif alternent chemins, relances et petits passages techniques afin de découvrir l'esprit du trail dans un format adapté à la catégorie.",
 
     profil: "assets/img/parcours/trail-jeunes2-profil.webp",
 
@@ -344,7 +344,7 @@ const parcoursDetails = {
 
   "trail-jeunes3": {
     descriptionLongue:
-      "Un parcours plus technique offrant un premier défi sportif aux jeunes participants.",
+      "Une course accessible et ludique pour les benjamins. Sur 2,2 km et 52 m de dénivelé positif, les jeunes coureurs évoluent sur un tracé nature varié qui leur permet de s'initier à la compétition et au plaisir de courir en pleine nature.",
 
     profil: "assets/img/parcours/trail-jeunes3-profil.webp",
 
@@ -357,7 +357,7 @@ const parcoursDetails = {
 
   rando1: {
     descriptionLongue:
-      "Une randonnée familiale permettant de découvrir les sentiers et paysages de Vesseaux.",
+      "Une randonnée accessible à tous pour découvrir les sentiers qui entourent Vesseaux. Ce parcours de 10,5 km et 327 m de dénivelé positif alterne chemins forestiers, pistes et beaux panoramas sur les paysages ardéchois. Une sortie idéale pour profiter pleinement de la nature dans une ambiance conviviale.",
 
     profil: "assets/img/parcours/rando1-profil.webp",
 
@@ -370,7 +370,7 @@ const parcoursDetails = {
 
   rando2: {
     descriptionLongue:
-      "Une randonnée plus sportive offrant de magnifiques panoramas sur les reliefs ardéchois.",
+      "Destinée aux marcheurs en quête d'une aventure plus sportive, cette grande randonnée propose un parcours plus long et plus exigeant à travers les sentiers et reliefs de Vesseaux. Entre forêts, chemins vallonnés et magnifiques points de vue sur l'Ardèche, elle permettra aux participants de profiter pleinement des richesses naturelles du territoire.",
 
     profil: "assets/img/parcours/rando2-profil.webp",
 

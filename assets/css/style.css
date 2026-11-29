@@ -2047,7 +2047,7 @@ footer::before {
 }
 
 .parcours-profile-image {
-  padding: 24px;
+  padding: 0;
   overflow: hidden;
   background: var(--background-parcours-selector);
   border-top: 1px solid var(--bordure-avant);
