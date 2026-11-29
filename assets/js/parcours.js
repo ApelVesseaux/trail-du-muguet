@@ -308,7 +308,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       ${createMapSection(parcours)}
 
-      ${createProfileSection(parcours)}
+      
 
       ${createServicesSection(parcours)}
     </article>
@@ -471,74 +471,41 @@ document.addEventListener("DOMContentLoaded", () => {
   ================================================== */
 
   function createMapSection(parcours) {
-    const mapImage = parcours.carte || parcours.image;
+    const video = parcours.video;
 
-    if (!mapImage) {
+    if (!video) {
       return "";
     }
 
     return `
-      <section
-        class="parcours-visual-section"
-        aria-labelledby="${parcours.id}-map-title"
-      >
-        <div class="parcours-visual-heading">
-          <h3 id="${parcours.id}-map-title">
-            Carte du parcours
-          </h3>
+    <section
+      class="parcours-visual-section"
+      aria-labelledby="${parcours.id}-map-title"
+    >
+      <div class="parcours-visual-heading">
+        <h3 id="${parcours.id}-map-title">
+          Découvrez le parcours
+        </h3>
+        <span>
+          ${getDistanceLabel(parcours)}
+          ·
+          ${getDeniveleLabel(parcours)}
+        </span>
+      </div>
 
-          <span>
-            ${getDistanceLabel(parcours)}
-            ·
-            ${getDeniveleLabel(parcours)}
-          </span>
-        </div>
-
-        <div class="parcours-map-image">
-          <img
-            src="${mapImage}"
-            alt="Carte du parcours ${parcours.nom}"
-            loading="lazy"
-          >
-        </div>
-      </section>
-    `;
-  }
-
-  /* ==================================================
-     PROFIL ALTIMÉTRIQUE
-  ================================================== */
-
-  function createProfileSection(parcours) {
-    if (!parcours.profil) {
-      return "";
-    }
-
-    return `
-      <section
-        class="parcours-profile"
-        aria-labelledby="${parcours.id}-profile-title"
-      >
-        <div class="parcours-profile-header">
-          <h3 id="${parcours.id}-profile-title">
-            Profil altimétrique
-          </h3>
-
-          <p>
-            Visualisez la répartition du dénivelé sur
-            l'ensemble du parcours.
-          </p>
-        </div>
-
-        <div class="parcours-profile-image">
-          <img
-            src="${parcours.profil}"
-            alt="Profil altimétrique du parcours ${parcours.nom}"
-            loading="lazy"
-          >
-        </div>
-      </section>
-    `;
+      <div class="parcours-map-video">
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        >
+          <source src="${video}" type="video/mp4">
+        </video>
+      </div>
+    </section>
+  `;
   }
 
   /* ==================================================

@@ -84,6 +84,7 @@ const TRAIL_DATA = {
       badge: "Confirmé",
       badgeClass: "badge-medium",
       image: "assets/img/courses/trail-adulte1.webp",
+      video: "assets/video/trail-adulte1.mp4",
       description: "Sentiers forestiers",
       parcoursUrl: "parcours-trail-adulte1.html",
       gpx: "assets/gpx/trail-adulte1.gpx",
@@ -103,6 +104,7 @@ const TRAIL_DATA = {
       badge: "Accessible",
       badgeClass: "badge-easy",
       image: "assets/img/courses/trail-adulte2.webp",
+      video: "assets/video/trail-adulte2.mp4",
       description: "Découverte",
       parcoursUrl: "parcours-trail-adulte2.html",
       gpx: "assets/gpx/trail-adulte2.gpx",
@@ -122,6 +124,7 @@ const TRAIL_DATA = {
       badge: "Débutant",
       badgeClass: "badge-family",
       image: "assets/img/courses/trail-adulte3.webp",
+      video: "assets/video/trail-adulte3.mp4",
       description: "Accessible à tous",
       parcoursUrl: "parcours-trail-adulte3.html",
       gpx: "assets/gpx/trail-adulte3.gpx",
@@ -142,7 +145,9 @@ const TRAIL_DATA = {
       badge: "Nés en 2010 et 2011",
       badgeClass: "badge-medium",
       image: "assets/img/courses/trail-jeunes1.webp",
+      video: "assets/video/trail-jeunes1.mp4",
       description: "Esprit trail grandeur nature",
+      gpx: "assets/gpx/trail-jeunes1.gpx",
     },
 
     {
@@ -158,7 +163,9 @@ const TRAIL_DATA = {
       badge: "Nés en 2012 et 2013",
       badgeClass: "badge-easy",
       image: "assets/img/courses/trail-jeunes2.webp",
+      video: "assets/video/trail-jeunes2.mp4",
       description: "Découverte du trail",
+      gpx: "assets/gpx/trail-jeunes2.gpx",
     },
 
     {
@@ -174,7 +181,9 @@ const TRAIL_DATA = {
       badge: "Nés en 2014 et 2015",
       badgeClass: "badge-family",
       image: "assets/img/courses/trail-jeunes3.webp",
+      video: "assets/video/trail-jeunes3.mp4",
       description: "Initiation à la course nature",
+      gpx: "assets/gpx/trail-jeunes3.gpx",
     },
   ],
 
@@ -223,7 +232,9 @@ const TRAIL_DATA = {
       badge: "Accessible",
       badgeClass: "badge-easy",
       image: "assets/img/courses/rando1.webp",
+      video: "assets/video/rando1.mp4",
       description: "Découverte des sentiers de Vesseaux",
+      gpx: "assets/gpx/rando1.gpx",
     },
 
     {
@@ -236,7 +247,9 @@ const TRAIL_DATA = {
       badge: "Confirmé",
       badgeClass: "badge-medium",
       image: "assets/img/courses/rando2.webp",
+      video: "assets/video/rando2.mp4",
       description: "Panoramas ardéchois",
+      gpx: "assets/gpx/rando2.gpx",
     },
   ],
 };
@@ -245,10 +258,6 @@ const parcoursDetails = {
   "trail-adulte1": {
     descriptionLongue:
       "L'épreuve reine du Trail du Muguet. Ce parcours de 24 km et 835 m de dénivelé positif emmène les coureurs à travers les sentiers et forêts des hauteurs de Vesseaux. Entre montées exigeantes, descentes techniques et magnifiques points de vue sur les reliefs ardéchois, cette course offre une expérience trail complète aux coureurs confirmés.",
-
-    profil: "assets/img/parcours/trail-adulte1-profil.webp",
-
-    carte: "assets/img/parcours/trail-adulte1-carte.webp",
 
     pointsEau: 0,
 
@@ -272,10 +281,6 @@ const parcoursDetails = {
     descriptionLongue:
       "Un parcours idéal pour découvrir l'univers du trail ou se challenger sur une distance intermédiaire. Avec ses 13 km et 421 m de dénivelé positif, 'Le Brin qui pique' alterne chemins forestiers, monotraces et portions plus roulantes, offrant un bel aperçu des paysages naturels qui entourent Vesseaux.",
 
-    profil: "assets/img/parcours/trail-adulte2-profil.webp",
-
-    carte: "assets/img/parcours/trail-adulte2-carte.webp",
-
     pointsEau: 1,
 
     ravitaillements: [
@@ -298,10 +303,6 @@ const parcoursDetails = {
     descriptionLongue:
       "Accessible à tous, ce parcours de 8 km et 268 m de dénivelé positif permet de s'initier au trail dans une ambiance conviviale. Son tracé varié emprunte les sentiers autour de Vesseaux avec juste ce qu'il faut de montées et de relances pour découvrir les sensations de la course nature tout en profitant des paysages ardéchois.",
 
-    profil: "assets/img/parcours/trail-adulte3-profil.webp",
-
-    carte: "assets/img/parcours/trail-adulte3-carte.webp",
-
     pointsEau: 2,
 
     ravitaillements: [
@@ -320,10 +321,6 @@ const parcoursDetails = {
     descriptionLongue:
       "Une véritable course nature destinée aux cadets. Avec ses 8 km et 268 m de dénivelé positif, ce parcours emprunte les sentiers autour de Vesseaux et constitue un beau défi sportif pour les jeunes traileurs en quête de dépassement de soi.",
 
-    profil: "assets/img/parcours/trail-jeunes1-profil.webp",
-
-    carte: "assets/img/parcours/trail-jeunes1-carte.webp",
-
     pointsEau: 1,
 
     ravitaillements: [],
@@ -332,10 +329,6 @@ const parcoursDetails = {
   "trail-jeunes2": {
     descriptionLongue:
       "Un parcours dynamique conçu pour les minimes. Ses 3,7 km et 111 m de dénivelé positif alternent chemins, relances et petits passages techniques afin de découvrir l'esprit du trail dans un format adapté à la catégorie.",
-
-    profil: "assets/img/parcours/trail-jeunes2-profil.webp",
-
-    carte: "assets/img/parcours/trail-jeunes2-carte.webp",
 
     pointsEau: 1,
 
@@ -346,10 +339,6 @@ const parcoursDetails = {
     descriptionLongue:
       "Une course accessible et ludique pour les benjamins. Sur 2,2 km et 52 m de dénivelé positif, les jeunes coureurs évoluent sur un tracé nature varié qui leur permet de s'initier à la compétition et au plaisir de courir en pleine nature.",
 
-    profil: "assets/img/parcours/trail-jeunes3-profil.webp",
-
-    carte: "assets/img/parcours/trail-jeunes3-carte.webp",
-
     pointsEau: 1,
 
     ravitaillements: [],
@@ -359,10 +348,6 @@ const parcoursDetails = {
     descriptionLongue:
       "Une randonnée accessible à tous pour découvrir les sentiers qui entourent Vesseaux. Ce parcours de 10,5 km et 327 m de dénivelé positif alterne chemins forestiers, pistes et beaux panoramas sur les paysages ardéchois. Une sortie idéale pour profiter pleinement de la nature dans une ambiance conviviale.",
 
-    profil: "assets/img/parcours/rando1-profil.webp",
-
-    carte: "assets/img/parcours/rando1-carte.webp",
-
     pointsEau: 1,
 
     ravitaillements: [],
@@ -371,10 +356,6 @@ const parcoursDetails = {
   rando2: {
     descriptionLongue:
       "Destinée aux marcheurs en quête d'une aventure plus sportive, cette grande randonnée propose un parcours plus long et plus exigeant à travers les sentiers et reliefs de Vesseaux. Entre forêts, chemins vallonnés et magnifiques points de vue sur l'Ardèche, elle permettra aux participants de profiter pleinement des richesses naturelles du territoire.",
-
-    profil: "assets/img/parcours/rando2-profil.webp",
-
-    carte: "assets/img/parcours/rando2-carte.webp",
 
     pointsEau: 2,
 
