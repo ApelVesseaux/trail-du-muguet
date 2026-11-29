@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://apelvesseaux.github.io/trail-du-muguet/sitemap.xml
