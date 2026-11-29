@@ -49,7 +49,7 @@ const TRAIL_DATA = {
         "Le Trail du Muguet est une journée sportive organisée à Vesseaux en Ardèche, avec des courses nature pour adultes et jeunes ainsi que des randonnées.",
 
       image:
-        "https://apelvesseaux.github.io/trail-du-muguet/assets/img/accueil/affiche.webp",
+        "https://apelvesseaux.github.io/trail-du-muguet/assets/img/seo/og-image.webp",
 
       eventStatus: "https://schema.org/EventScheduled",
 
@@ -1143,9 +1143,12 @@ const BENEVOLES = {
 // ========================================
 
 const SEO = {
-  siteName: TRAIL_DATA.event.name,
+  siteName: "Trail du Muguet Vesseaux",
 
-  image: "assets/img/accueil/hero-home.webp",
+  image:
+    "https://apelvesseaux.github.io/trail-du-muguet/assets/img/seo/og-image.webp",
+
+  logo: "https://apelvesseaux.github.io/trail-du-muguet/assets/img/logo.webp",
 
   keywords:
     "Trail du Muguet, Vesseaux, Ardèche, Trail nature, Course à pied, Trail Ardèche",

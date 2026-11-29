@@ -234,51 +234,63 @@ if (SEO.pages[page]) {
 // ==================================================
 // JSON-LD
 // ==================================================
-
 const jsonLd = document.getElementById("event-jsonld");
 
 if (jsonLd) {
   jsonLd.textContent = JSON.stringify(
-    {
-      "@context": "https://schema.org",
-      "@type": "SportsEvent",
-
-      name: `${TRAIL_DATA.event.name} ${TRAIL_DATA.event.edition}`,
-
-      description: TRAIL_DATA.event.schema.description,
-
-      image: [TRAIL_DATA.event.schema.image],
-
-      startDate: TRAIL_DATA.event.schema.startDate,
-
-      endDate: TRAIL_DATA.event.schema.endDate,
-
-      eventStatus: TRAIL_DATA.event.schema.eventStatus,
-
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-
-      url: "https://apelvesseaux.github.io/trail-du-muguet/",
-
-      location: {
-        "@type": "Place",
-        name: TRAIL_DATA.event.schema.placeName,
-
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: TRAIL_DATA.event.schema.address.streetAddress,
-          postalCode: TRAIL_DATA.event.schema.address.postalCode,
-          addressLocality: TRAIL_DATA.event.schema.address.addressLocality,
-          addressRegion: TRAIL_DATA.event.schema.address.addressRegion,
-          addressCountry: TRAIL_DATA.event.schema.address.addressCountry,
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://apelvesseaux.github.io/trail-du-muguet/#website",
+        name: SEO.siteName,
+        url: "https://apelvesseaux.github.io/trail-du-muguet/",
+        publisher: {
+          "@id": "https://apelvesseaux.github.io/trail-du-muguet/#organization",
         },
       },
 
-      organizer: {
+      {
+        "@context": "https://schema.org",
         "@type": "Organization",
-        name: TRAIL_DATA.event.schema.organizer.name,
-        url: TRAIL_DATA.event.schema.organizer.url,
+        "@id": "https://apelvesseaux.github.io/trail-du-muguet/#organization",
+        name: SEO.siteName,
+        url: "https://apelvesseaux.github.io/trail-du-muguet/",
+        email: CONTACT.email,
+        logo: SEO.logo,
+        sameAs: [CONTACT.reseaux.facebook, CONTACT.reseaux.instagram],
       },
-    },
+
+      {
+        "@context": "https://schema.org",
+        "@type": "SportsEvent",
+        name: `${TRAIL_DATA.event.name} ${TRAIL_DATA.event.edition}`,
+        description: TRAIL_DATA.event.schema.description,
+        image: [TRAIL_DATA.event.schema.image],
+        startDate: TRAIL_DATA.event.schema.startDate,
+        endDate: TRAIL_DATA.event.schema.endDate,
+        eventStatus: TRAIL_DATA.event.schema.eventStatus,
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        url: "https://apelvesseaux.github.io/trail-du-muguet/",
+
+        location: {
+          "@type": "Place",
+          name: TRAIL_DATA.event.schema.placeName,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: TRAIL_DATA.event.schema.address.streetAddress,
+            postalCode: TRAIL_DATA.event.schema.address.postalCode,
+            addressLocality: TRAIL_DATA.event.schema.address.addressLocality,
+            addressRegion: TRAIL_DATA.event.schema.address.addressRegion,
+            addressCountry: TRAIL_DATA.event.schema.address.addressCountry,
+          },
+        },
+
+        organizer: {
+          "@id": "https://apelvesseaux.github.io/trail-du-muguet/#organization",
+        },
+      },
+    ],
     null,
     2,
   );
@@ -310,6 +322,16 @@ const keywords = document.querySelector('meta[name="keywords"]');
 
 if (keywords) {
   keywords.content = SEO.keywords;
+}
+
+const ogSiteName = document.querySelector('meta[property="og:site_name"]');
+if (ogSiteName) {
+  ogSiteName.content = SEO.siteName;
+}
+
+const applicationName = document.querySelector('meta[name="application-name"]');
+if (applicationName) {
+  applicationName.content = SEO.siteName;
 }
 
 // ==================================================
