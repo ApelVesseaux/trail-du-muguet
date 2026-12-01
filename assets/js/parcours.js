@@ -97,10 +97,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return getDisplayValue(parcours.temps);
   }
 
-  function getPointsEauLabel(parcours) {
-    return getDisplayValue(parcours.pointsEau);
-  }
-
   function getRavitaillementsCount(parcours) {
     if (Array.isArray(parcours.ravitaillements)) {
       return parcours.ravitaillements.length;
@@ -390,11 +386,6 @@ document.addEventListener("DOMContentLoaded", () => {
         icon: "bi-speedometer2",
         label: "Niveau",
         value: getDisplayValue(parcours.badge),
-      },
-      {
-        icon: "bi-droplet",
-        label: "Points d'eau",
-        value: getPointsEauLabel(parcours),
       },
     ];
 

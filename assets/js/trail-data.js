@@ -87,7 +87,7 @@ const TRAIL_DATA = {
       video: "assets/video/trail-adulte1.mp4",
       description: "Sentiers forestiers",
       parcoursUrl: "parcours-trail-adulte1.html",
-      gpx: "assets/gpx/trail-adulte1.gpx",
+      gpx: "assets/gpx/La Foulée du Muguet.gpx",
     },
 
     {
@@ -107,7 +107,7 @@ const TRAIL_DATA = {
       video: "assets/video/trail-adulte2.mp4",
       description: "Découverte",
       parcoursUrl: "parcours-trail-adulte2.html",
-      gpx: "assets/gpx/trail-adulte2.gpx",
+      gpx: "assets/gpx/Le Brin qui pique.gpx",
     },
 
     {
@@ -127,7 +127,7 @@ const TRAIL_DATA = {
       video: "assets/video/trail-adulte3.mp4",
       description: "Accessible à tous",
       parcoursUrl: "parcours-trail-adulte3.html",
-      gpx: "assets/gpx/trail-adulte3.gpx",
+      gpx: "assets/gpx/Le défi des 8.gpx",
     },
   ],
 
@@ -147,7 +147,7 @@ const TRAIL_DATA = {
       image: "assets/img/courses/trail-jeunes1.webp",
       video: "assets/video/trail-jeunes1.mp4",
       description: "Esprit trail grandeur nature",
-      gpx: "assets/gpx/trail-jeunes1.gpx",
+      gpx: "assets/gpx/Cadets.gpx",
     },
 
     {
@@ -263,16 +263,16 @@ const parcoursDetails = {
 
     ravitaillements: [
       {
-        nom: "Ravitaillement 1",
-        km: 2,
+        nom: "Eau + Solide",
+        km: 7,
       },
       {
-        nom: "Ravitaillement 2",
-        km: 3,
+        nom: "Eau + Solide",
+        km: 15.5,
       },
       {
-        nom: "Ravitaillement 3",
-        km: 4,
+        nom: "Eau + Solide",
+        km: 21,
       },
     ],
   },
@@ -285,16 +285,12 @@ const parcoursDetails = {
 
     ravitaillements: [
       {
-        nom: "Ravitaillement 1",
-        km: 6,
+        nom: "Eau + Solide",
+        km: 4.5,
       },
       {
-        nom: "Ravitaillement 2",
-        km: 8,
-      },
-      {
-        nom: "Ravitaillement 3",
-        km: 12,
+        nom: "Eau + Solide",
+        km: 10,
       },
     ],
   },
@@ -307,12 +303,8 @@ const parcoursDetails = {
 
     ravitaillements: [
       {
-        nom: "Ravitaillement 1",
-        km: 2,
-      },
-      {
-        nom: "Ravitaillement 2",
-        km: 4,
+        nom: "Eau + Solide",
+        km: 4.5,
       },
     ],
   },
@@ -323,7 +315,12 @@ const parcoursDetails = {
 
     pointsEau: 1,
 
-    ravitaillements: [],
+    ravitaillements: [
+      {
+        nom: "Eau + Solide",
+        km: 4.5,
+      },
+    ],
   },
 
   "trail-jeunes2": {
